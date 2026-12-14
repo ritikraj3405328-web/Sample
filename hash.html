@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;padding:20px">
+  <h3>Exact SHA-256 Hash Generator</h3>
+  <input id="p" value="@PREMSAANVI87KAJAL" style="width:100%;padding:10px;font-size:16px">
+  <button onclick="gen()" style="margin-top:10px;padding:10px 20px;font-size:16px">Hash Nikalein</button>
+  <p id="out" style="word-break:break-all;background:#f2f2f2;padding:12px;font-family:monospace"></p>
+  <script>
+    async function gen() {
+      const text = document.getElementById('p').value;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      document.getElementById('out').innerText = hash;
+    }
+    gen();
+  </script>
+</body>
+</html>
