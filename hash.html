@@ -1,18 +1,214 @@
 <!DOCTYPE html>
-<html>
-<body style="font-family:sans-serif;padding:20px">
-  <h3>Exact SHA-256 Hash Generator</h3>
-  <input id="p" value="@PREMSAANVI87KAJAL" style="width:100%;padding:10px;font-size:16px">
-  <button onclick="gen()" style="margin-top:10px;padding:10px 20px;font-size:16px">Hash Nikalein</button>
-  <p id="out" style="word-break:break-all;background:#f2f2f2;padding:12px;font-family:monospace"></p>
-  <script>
-    async function gen() {
-      const text = document.getElementById('p').value;
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      document.getElementById('out').innerText = hash;
-    }
-    gen();
-  </script>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room-Nova | 0% Brokerage Real Estate - Patna</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+:root{--p:#6C2BEE;--p2:#FF5A1F;--bg:#F7F6FF;--card:#fff;--txt:#15152A;--mut:#6B7280;--green:#0FA968;--border:#EDEAFB}
+body{background:var(--bg);color:var(--txt)}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none}
+.topbar{background:#15152A;color:#fff;padding:8px 16px;font-size:13px;display:flex;justify-content:space-between}
+.topbar b{color:#FFD166}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{max-width:1200px;margin:auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:24px;font-weight:800} .logo span{color:var(--p)} .logo i{color:var(--p2);font-style:normal}
+.nav-links{display:flex;gap:22px;font-weight:600;font-size:14px}
+.btn-p{background:var(--p);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700}
+.btn-o{background:#fff;border:1px solid #ddd;padding:11px 16px;border-radius:12px;font-weight:700}
+.hero{max-width:1200px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.hero-card{background:linear-gradient(135deg,#6C2BEE,#2E1065);color:#fff;border-radius:24px;padding:28px;position:relative;overflow:hidden}
+.hero-card h1{font-size:38px;line-height:1.1} .hero-card h1 em{color:#FFD166;font-style:normal}
+.hero-card p{margin:14px 0;opacity:.9}
+.searchBox{background:#fff;border-radius:16px;padding:8px;display:flex;gap:8px;margin-top:18px}
+.searchBox input,.searchBox select{flex:1;border:none;outline:none;padding:12px;font-size:14px}
+.searchBox button{background:var(--p2);color:#fff;padding:12px 20px;border-radius:12px;font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.hero-img{border-radius:24px;overflow:hidden;position:relative;min-height:320px;background:#ddd}
+.hero-img img{width:100%;height:100%;object-fit:cover;position:absolute}
+.badge-float{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:12px}
+.badge-float b{font-size:18px} .badge-float small{color:var(--mut)}
+.section{max-width:1200px;margin:28px auto;padding:0 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.sec-head h2{font-size:24px} .sec-head p{color:var(--mut);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filter{padding:9px 14px;border-radius:999px;background:#fff;border:1px solid var(--border);font-weight:600;font-size:13px}
+.filter.active{background:var(--txt);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.card-img{height:200px;position:relative;background:#eee}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:#fff;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.tag.green{background:#D1FAE5;color:#065F46} .tag.orange{background:#FFEAD5;color:#9A3412}
+.fav{position:absolute;top:12px;right:12px;background:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.card-body{padding:16px}
+.price{font-size:20px;font-weight:800} .price small{font-weight:500;color:var(--mut);font-size:13px}
+.title{font-weight:700;margin:6px 0;font-size:16px;line-height:1.3}
+.loc{color:var(--mut);font-size:13px}
+.meta{display:flex;gap:12px;margin:12px 0;color:#374151;font-size:13px;font-weight:600}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #eee;padding-top:12px}
+.owner{display:flex;gap:8px;align-items:center;font-size:13px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#EDE9FE;display:grid;place-items:center;font-weight:800;color:var(--p)}
+.callBtn{background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px}
+.detailModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:100;overflow:auto}
+.modalBox{max-width:900px;background:#fff;margin:30px auto;border-radius:24px;overflow:hidden}
+.modalImg{height:320px;position:relative} .modalImg img{width:100%;height:100%;object-fit:cover}
+.closeBtn{position:absolute;top:14px;right:14px;background:#fff;width:36px;height:36px;border-radius:50%;font-size:18px}
+.modalBody{padding:22px}
+.facGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.fac{background:#F9FAFB;padding:12px;border-radius:12px;text-align:center;font-size:13px;font-weight:600}
+.adminPanel{background:#15152A;color:#fff;border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.stat{background:rgba(255,255,255,.08);padding:16px;border-radius:16px} .stat b{font-size:26px}
+.formBox{background:#fff;border-radius:20px;padding:20px;border:1px solid var(--border)}
+.input{width:100%;padding:12px;border:1px solid #E5E7EB;border-radius:12px;margin-bottom:10px;outline:none}
+.footer{background:#111827;color:#cbd5e1;padding:30px 16px;margin-top:30px;text-align:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.nav-links{display:none}.hero-card h1{font-size:30px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.facGrid{grid-template-columns:1fr 1fr}.adminPanel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>🔥 <b>0% Brokerage</b> • Direct Owner Se Baat Karo</span><span>📍 Patna | ☎️ Support</span></div>
+
+<header><div class="nav">
+<div class="logo">ROOM<span>-</span><i>NOVA</i> 🏠</div>
+<div class="nav-links"><a href="#">Home</a><a href="#list">Properties</a><a href="#admin">Admin</a><a href="#add">Post Property</a></div>
+<div style="display:flex;gap:8px"><button class="btn-o" onclick="showLogin()">Login</button><button class="btn-p" onclick="scrollToAdd()">+ Free Listing</button></div>
+</div></header>
+
+<section class="hero">
+<div class="hero-card">
+<span style="background:#FF5A1F;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800">✦ PATNA KA NO.1 RENTAL APP</span>
+<h1>Room Dhundo<br><em>Broker Ke Bina.</em><br>Direct Owner Se.</h1>
+<p>PG, Room, Flat, 1BHK / 2BHK / 3BHK — Sab kuch verified owner ke saath. Koi brokerage nahi, koi hidden charge nahi.</p>
+<div class="searchBox"><input id="searchInput" placeholder="Search: Boring Road, Kankarbagh, PG..."><select id="typeFilter"><option value="">All Type</option><option>PG</option><option>1BHK</option><option>2BHK</option><option>3BHK</option></select><button onclick="searchNow()">Search 🔍</button></div>
+<div class="chips"><span class="chip">🏠 PG for Students</span><span class="chip">👨‍👩‍👧 Family Flat</span><span class="chip">💼 Working Professional</span><span class="chip">⚡ 0% Brokerage</span></div>
+<div style="display:flex;gap:12px;margin-top:18px"><button class="btn-p" style="background:#fff;color:#111" onclick="filterBy('All')">Explore Properties →</button><span style="align-self:center;font-size:13px">⭐ 4.8 • 12,000+ Happy Users</span></div>
+</div>
+<div class="hero-img"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=900&q=80"><div class="badge-float"><div><b>2,400+</b><br><small>Live Listings</small></div><div style="border-left:1px solid #eee;padding-left:12px"><b>100%</b><br><small>Verified Owner</small></div></div></div>
+</section>
+
+<section class="section" id="list">
+<div class="sec-head"><div><h2>Featured Properties in Patna 🔥</h2><p>Abhi available — Direct owner se contact karo</p></div><a href="#" style="font-weight:700;color:var(--p)">View All →</a></div>
+<div class="filters" id="filters">
+<button class="filter active" onclick="filterBy('All',this)">All</button>
+<button class="filter" onclick="filterBy('PG',this)">PG</button>
+<button class="filter" onclick="filterBy('2BHK',this)">2BHK</button>
+<button class="filter" onclick="filterBy('3BHK',this)">3BHK</button>
+<button class="filter" onclick="filterBy('1BHK',this)">1BHK</button>
+<button class="filter" onclick="filterBy('Under5000',this)">Under ₹5,000</button>
+</div>
+<div class="grid" id="propertyGrid"></div>
+</section>
+
+<section class="section">
+<div class="sec-head"><h2>Why Room-Nova? ✨</h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" id="whyGrid">
+<div class="formBox"><h3>🚫 0% Brokerage</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">Owner se direct deal. Ek rupya bhi extra nahi.</p></div>
+<div class="formBox"><h3>✅ Verified Owner</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">Har listing phone + ID verified hoti hai.</p></div>
+<div class="formBox"><h3>📸 Real Photos</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">Fake photo pe listing delete ho jati hai.</p></div>
+<div class="formBox"><h3>⚡ Instant Call</h3><p style="color:var(--mut);font-size:14px;margin-top:6px">Number milte hi owner se baat karo.</p></div>
+</div>
+</section>
+
+<section class="section" id="admin">
+<div class="sec-head"><h2>Admin Dashboard 👨‍💼 (Sirf Tumhare Liye)</h2><p>Room-Nova ka full control</p></div>
+<div class="adminPanel">
+<div class="stat"><small>Total Listings</small><br><b id="statTotal">0</b><br><small style="color:#A7F3D0">▲ 12% this week</small></div>
+<div class="stat"><small>Total Users</small><br><b>8,412</b><br><small style="color:#A7F3D0">▲ 340 new</small></div>
+<div class="stat"><small>Pending Approval</small><br><b id="statPending">3</b><br><small style="color:#FDE68A">Action needed</small></div>
+</div>
+<div style="background:#fff;border-radius:20px;padding:18px;margin-top:14px">
+<h3>Pending Listings - Approve / Reject</h3>
+<div id="pendingList" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section class="section" id="add">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div class="formBox"><h2>Apna Room / PG Add Karo — FREE 🆓</h2><p style="color:var(--mut);font-size:14px;margin:8px 0 16px">Owner ho? 2 minute me listing live karo.</p>
+<input class="input" id="fTitle" placeholder="Title - jaise: Modern 3BHK with Balcony">
+<input class="input" id="fPrice" type="number" placeholder="Price / Month - jaise: 14500">
+<input class="input" id="fLoc" placeholder="Location - jaise: Boring Road, Patna">
+<select class="input" id="fType"><option>PG</option><option>1BHK</option><option>2BHK</option><option>3BHK</option><option>Room</option></select>
+<input class="input" id="fImg" placeholder="Photo URL (Unsplash link)">
+<button class="btn-p" style="width:100%;padding:14px" onclick="addProperty()">+ Listing Publish Karo</button>
+</div>
+<div class="formBox"><h2>User Dashboard 👤</h2><p style="color:var(--mut);font-size:14px;margin:8px 0">Tumhari saved + enquiry wali properties</p>
+<div id="userDash"></div>
+<button class="btn-o" style="width:100%;margin-top:12px" onclick="alert('Login karke apna dashboard dekho')">My Enquiries Dekho →</button>
+<div style="background:#FFFBEB;padding:14px;border-radius:12px;margin-top:14px"><b>💡 Tip:</b> <span style="font-size:13px">Owner ka number lene se pehle uski ID verify karo. Kabhi advance payment online mat karo.</span></div>
+</div>
+</div>
+</section>
+
+<div class="detailModal" id="detailModal"><div class="modalBox"><div class="modalImg"><img id="mImg"><button class="closeBtn" onclick="closeModal()">✕</button></div><div class="modalBody"><div id="mBody"></div><button class="btn-p" style="width:100%;padding:14px;margin-top:14px" onclick="alert('Owner number: +91 98765 43210 - Call Now')">📞 Owner Ko Call Karo</button><button class="btn-o" style="width:100%;padding:12px;margin-top:8px" onclick="saveFav()">❤️ Save Karo</button></div></div></div>
+
+<footer class="footer"><h2 style="color:#fff">ROOM-NOVA 🏠</h2><p style="margin:10px 0">Patna • 0% Brokerage • Direct Owner • Verified Listings</p><p style="font-size:13px">© 2026 Room-Nova by AG-Volt • Made in Patna, Bihar</p></footer>
+
+<script>
+// ===== ROOM-NOVA CORE DATA =====
+let properties = [
+{id:'BG-101',title:'Modern 3BHK Independent Floor with Wide Balcony',price:14500,loc:'Boring Road, Patna',type:'3BHK',area:'1350 sq.ft',img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80',owner:'Ramesh Singh',fac:['24x7 Water','Sub-Meter','Bike/Car Parking','0% Brokerage'],badge:'FEATURED'},
+{id:'BG-102',title:'Premium 2BHK Semi-Furnished Family Apartment',price:11000,loc:'Kankarbagh Main Road, Patna',type:'2BHK',area:'1120 sq.ft',img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&q=80',owner:'Priya Sharma',fac:['Lift','Power Backup','Family Friendly','0% Brokerage'],badge:'VERIFIED'},
+{id:'BG-103',title:'Single & Double Room PG for Students (Fiber Wi-Fi)',price:4500,loc:'Rajendra Nagar, Patna',type:'PG',area:'240 sq.ft',img:'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800&q=80',owner:'Amit Kumar',fac:['Fiber Wi-Fi','Food Available','Near Station','0% Brokerage'],badge:'PG'},
+{id:'BG-104',title:'Cozy 1BHK for Working Professionals',price:7500,loc:'Fraser Road, Patna',type:'1BHK',area:'620 sq.ft',img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80',owner:'Neha Verma',fac:['Wi-Fi','Geyser','Security','0% Brokerage'],badge:'NEW'},
+{id:'BG-105',title:'Spacious 2BHK Near AIIMS Patna',price:9500,loc:'Phulwari Sharif, Patna',type:'2BHK',area:'980 sq.ft',img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80',owner:'Vikash Yadav',fac:['24x7 Water','Parking','Market Near','0% Brokerage'],badge:'VERIFIED'},
+{id:'BG-106',title:'Budget Single Room with Balcony',price:3800,loc:'Boring Canal Road, Patna',type:'Room',area:'180 sq.ft',img:'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80',owner:'Sanjay Gupta',fac:['Balcony','Water','Separate Entry','0% Brokerage'],badge:'BUDGET'},
+];
+let favs = [];
+let currentFilter = 'All';
+function render(list){
+  let grid = document.getElementById('propertyGrid');
+  grid.innerHTML = list.map(p=>`
+  <div class="card" onclick="openDetail('${p.id}')">
+    <div class="card-img"><img src="${p.img}"><span class="tag ${p.badge==='VERIFIED'?'green':'orange'}">${p.badge}</span><span class="fav" onclick="event.stopPropagation();saveFav('${p.id}')">♡</span></div>
+    <div class="card-body"><div class="price">₹${p.price.toLocaleString('en-IN')}<small>/month • ${p.id}</small></div><div class="title">${p.title}</div><div class="loc">📍 ${p.loc}</div><div class="meta"><span>📐 ${p.area}</span><span>🏠 ${p.type}</span><span>✅ Verified</span></div><div class="card-foot"><div class="owner"><span class="avatar">${p.owner[0]}</span>${p.owner}<br></div><button class="callBtn" onclick="event.stopPropagation();alert('Owner: ${p.owner} - Call')">📞 Call</button></div></div>
+  </div>`).join('');
+  document.getElementById('statTotal').innerText = properties.length;
+  document.getElementById('userDash').innerHTML = properties.slice(0,3).map(p=>`<div style="display:flex;gap:10px;padding:10px;border:1px solid #eee;border-radius:12px;margin-bottom:8px"><img src="${p.img}" style="width:60px;height:60px;border-radius:10px;object-fit:cover"><div><b style="font-size:14px">${p.title.slice(0,35)}...</b><br><span style="font-size:13px;color:var(--mut)">₹${p.price} • ${p.loc}</span></div></div>`).join('');
+}
+function filterBy(t,el){
+  currentFilter=t;
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  let f = properties;
+  if(t==='PG') f=properties.filter(p=>p.type==='PG');
+  if(t==='2BHK') f=properties.filter(p=>p.type==='2BHK');
+  if(t==='3BHK') f=properties.filter(p=>p.type==='3BHK');
+  if(t==='1BHK') f=properties.filter(p=>p.type==='1BHK');
+  if(t==='Under5000') f=properties.filter(p=>p.price<5000);
+  render(f);
+}
+function searchNow(){
+  let q=document.getElementById('searchInput').value.toLowerCase();
+  let type=document.getElementById('typeFilter').value;
+  let f=properties.filter(p=>(p.title.toLowerCase().includes(q)||p.loc.toLowerCase().includes(q)) && (type===''||p.type===type));
+  render(f); document.getElementById('list').scrollIntoView({behavior:'smooth'});
+}
+function openDetail(id){
+  let p=properties.find(x=>x.id===id);
+  document.getElementById('mImg').src=p.img;
+  document.getElementById('mBody').innerHTML=`<span class="tag green">${p.badge} • ${p.id}</span><h2 style="margin:12px 0">${p.title}</h2><div class="price">₹${p.price.toLocaleString('en-IN')}<small>/month</small></div><p style="color:var(--mut);margin:8px 0">📍 ${p.loc} • 📐 ${p.area} • 🏠 ${p.type}</p><div class="facGrid">${p.fac.map(f=>`<div class="fac">✅ ${f}</div>`).join('')}</div><p><b>Owner:</b> ${p.owner} • Verified • Direct Contact • 0% Brokerage</p><p style="font-size:13px;color:var(--mut);margin-top:8px">Note: Visit karke hi advance do. Room-Nova kabhi advance nahi mangta.</p>`;
+  document.getElementById('detailModal').style.display='block';
+}
+function closeModal(){document.getElementById('detailModal').style.display='none'}
+function saveFav(id){ alert('Saved to favourites ❤️'); }
+function addProperty(){
+  let t=document.getElementById('fTitle').value, pr=document.getElementById('fPrice').value, l=document.getElementById('fLoc').value, ty=document.getElementById('fType').value, im=document.getElementById('fImg').value;
+  if(!t||!pr||!l){alert('Title, Price aur Location bharo');return}
+  properties.unshift({id:'BG-'+(107+properties.length),title:t,price:parseInt(pr),loc:l,type:ty,area:'—',img:im||'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80',owner:'You',fac:['0% Brokerage'],badge:'NEW'});
+  render(properties); alert('Listing Admin Approval ke liye bhej di gayi ✅');
+}
+function showLogin(){let n=prompt('Apna mobile number daalo:'); if(n) alert('OTP bheja gaya '+n)}
+function scrollToAdd(){document.getElementById('add').scrollIntoView({behavior:'smooth'})}
+document.getElementById('pendingList').innerHTML = properties.slice(0,2).map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:rgba(255,255,255,.05);border-radius:12px;margin-bottom:8px"><span><b>${p.title.slice(0,40)}</b> • ₹${p.price} • ${p.loc}</span><span><button style="background:#0FA968;color:#fff;padding:8px 12px;border-radius:8px" onclick="alert('Approved ✅')">Approve</button> <button style="background:#EF4444;color:#fff;padding:8px 12px;border-radius:8px" onclick="alert('Rejected')">Reject</button></span></div>`).join('');
+render(properties);
+</script>
 </body>
 </html>
